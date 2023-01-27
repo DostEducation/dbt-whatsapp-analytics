@@ -71,3 +71,8 @@ with
     )
 
 select * from select_and_rename_columns
+where
+    true
+    and contact_phone = '910000000000'
+    and flow = 'inbound'
+order by inserted_at desc
