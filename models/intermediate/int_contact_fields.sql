@@ -39,8 +39,3 @@ with
 
 select *
 from unnest_contact_fields
-where
-    true
-    and contact_phone in ('910000000000', '910000000000')
-    and contact_field_inserted_at >= '2023-02-15'
-    -- and contact_field = 'contact type'
