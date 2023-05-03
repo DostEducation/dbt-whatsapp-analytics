@@ -69,3 +69,4 @@ select
     * except(row_number)
 from filtering_duplicates
 where row_number = 1
+{# and contact_phone in  ('910000000000', '910000000000','910000000000','910000000000') #}
