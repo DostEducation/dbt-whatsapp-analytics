@@ -41,9 +41,14 @@ models:
   - name: int_AWS_metrics
     columns:
       - name: google_sheet_id
-        description: primary key for this table
+        description: >
+          Key for this table. Null for an AWS worker who is on Glific but not
+          on the expected-contacts sheet: a data gap to fix on the sheet, so
+          it warns rather than fails.
         tests:
-          - not_null
+          - not_null:
+              config:
+                severity: warn
           - unique
 
   - name: int_latest_flow_for_user
@@ -61,25 +66,44 @@ models:
             - flow_uuid
             - node_uuid
     columns:
-      - name: nodel_label
+      - name: node_label
+        description: Not unique. A label is reused across flows, and within a flow can sit on more than one node.
         tests:
           - not_null
-          - unique
+
+  - name: int_node_labels
+    description: One row per (flow_uuid, node_label), for joining messages and flow results to nodes.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - flow_uuid
+            - node_label
+    columns:
+      - name: node_label
+        tests:
+          - not_null
 
   - name: int_node_counts
-    columns:
-      - name: flow_uuid
-        description: Unique UUID generated for each row
-        tests:
-          - unique
+    description: One row per source node, flow and count type.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - source_node_uuid
+            - flow_uuid
+            - flow_count_type
 
   - name: int_node_exits
+    description: One row per exit of a node, per flow (a copied flow keeps its node uuids).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - flow_uuid
+            - node_uuid
+            - exit_sequence
     columns:
       - name: node_uuid
-        description: unique key for this table
         tests:
           - not_null
-          - unique
 
   - name: int_flow_engagement_metrics
     columns:
@@ -122,12 +146,16 @@ models:
           - unique
 
   - name: int_flow_results
+    description: One row per answer (result key) of a flow result.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - flow_result_id
+            - result_key
     columns:
       - name: flow_result_id
-        description: Primary key of the table
         tests:
           - not_null
-          - unique
 
   - name: int_user_onboarding
     columns:

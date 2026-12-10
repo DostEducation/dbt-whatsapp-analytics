@@ -46,7 +46,12 @@ with
             count(distinct contact_phone) as users_responding,
             count(distinct if (desired_response = 'Yes', contact_phone, null)) as users_giving_desired_responses
         from flow_results
-        where user_type in ('AWW', 'AWS')
+        -- int_flow_results has no user_type column, so take the user type
+        -- from the contact who responded.
+        where
+            contact_phone in (
+                select contact_phone from contacts where user_type in ('AWW', 'AWS')
+            )
         group by 1
     ),
 

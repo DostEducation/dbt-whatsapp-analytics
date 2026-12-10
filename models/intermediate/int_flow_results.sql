@@ -1,13 +1,15 @@
 with
     flow_results as (select * from {{ ref("stg_flow_results") }}),
-    nodes as (select * from {{ ref("int_nodes") }}),
+    nodes as (select * from {{ ref("int_node_labels") }}),
     configured_responses as (select * from {{ ref("stg_configured_responses") }}),
     outputs as (select * from {{ ref("stg_outputs") }}),
 
     add_node_details as (
         select flow_results.*, nodes.* except (flow_uuid)
         from flow_results
-        left join nodes on flow_results.result_key = nodes.node_label
+        left join nodes
+            on flow_results.flow_uuid = nodes.flow_uuid
+            and flow_results.result_key = nodes.node_label
     ),
 
     add_desired_response as (
