@@ -10,16 +10,18 @@ models:
 
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - contact_phone
-            - date_day
+          arguments:
+            combination_of_columns:
+              - contact_phone
+              - date_day
 
   - name: fct_questions_impact
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - contact_phone
-            - node_label
+          arguments:
+            combination_of_columns:
+              - contact_phone
+              - node_label
 
   - name: fct_contacts
     columns:
@@ -51,9 +53,10 @@ models:
       nodes, each of those nodes shows the same counts: do not sum them.
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - flow_uuid
-            - node_uuid
+          arguments:
+            combination_of_columns:
+              - flow_uuid
+              - node_uuid
     columns:
       - name: node_label
         tests:
@@ -67,9 +70,10 @@ models:
           - not_null
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - flow_uuid
-            - flow_sr_no
+          arguments:
+            combination_of_columns:
+              - flow_uuid
+              - flow_sr_no
 
   - name: fct_onboarding
     columns:

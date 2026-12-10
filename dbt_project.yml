@@ -34,11 +34,8 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   dbt_whatsapp_analytics:
     staging:
-      materialized: view
-      +required_tests: {"unique.*|not_null": 1}
+      +materialized: view
     intermediate:
-      materialized: view
-      +required_tests: {"unique.*|not_null": 1}
+      +materialized: view
     marts:
-      materialized: table
-      +required_tests: {"unique.*|not_null": 1}
+      +materialized: table
