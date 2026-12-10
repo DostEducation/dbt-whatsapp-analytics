@@ -16,7 +16,8 @@ with
         select
             *,
             row_number() over (
-                partition by contact_phone, flow_uuid, node_label order by flow_result_inserted_at desc
+                partition by contact_phone, flow_uuid, node_label
+                order by flow_result_inserted_at desc, flow_result_id desc
             ) as row_number
         from inbound_metrics
         where flow_result_inserted_at >= '2023-09-01'
@@ -29,7 +30,8 @@ with
         select
             *,
             row_number() over (
-                partition by contact_phone, flow_uuid, node_label order by message_inserted_at desc
+                partition by contact_phone, flow_uuid, node_label
+                order by message_inserted_at desc, message_id desc
             ) as row_number
         from outbound_metrics
         where message_inserted_at >= '2023-09-01' and message_direction = 'outbound' and node_type = 'HSM Mesage'
