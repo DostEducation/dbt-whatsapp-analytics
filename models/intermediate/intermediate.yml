@@ -4,16 +4,18 @@ models:
   - name: int_daily_user_engagement
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - contact_phone
-            - date_day
+          arguments:
+            combination_of_columns:
+              - contact_phone
+              - date_day
 
-  - name: int_daily_use_flow_engagement
+  - name: int_daily_user_flow_engagement
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - contact_phone
-            - flow_uuid
+          arguments:
+            combination_of_columns:
+              - contact_phone
+              - flow_uuid
 
   - name: int_contacts
     columns:
@@ -62,9 +64,10 @@ models:
   - name: int_nodes
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - flow_uuid
-            - node_uuid
+          arguments:
+            combination_of_columns:
+              - flow_uuid
+              - node_uuid
     columns:
       - name: node_label
         description: Not unique. A label is reused across flows, and within a flow can sit on more than one node.
@@ -75,9 +78,10 @@ models:
     description: One row per (flow_uuid, node_label), for joining messages and flow results to nodes.
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - flow_uuid
-            - node_label
+          arguments:
+            combination_of_columns:
+              - flow_uuid
+              - node_label
     columns:
       - name: node_label
         tests:
@@ -87,19 +91,21 @@ models:
     description: One row per source node, flow and count type.
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - source_node_uuid
-            - flow_uuid
-            - flow_count_type
+          arguments:
+            combination_of_columns:
+              - source_node_uuid
+              - flow_uuid
+              - flow_count_type
 
   - name: int_node_exits
     description: One row per exit of a node, per flow (a copied flow keeps its node uuids).
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - flow_uuid
-            - node_uuid
-            - exit_sequence
+          arguments:
+            combination_of_columns:
+              - flow_uuid
+              - node_uuid
+              - exit_sequence
     columns:
       - name: node_uuid
         tests:
@@ -149,9 +155,10 @@ models:
     description: One row per answer (result key) of a flow result.
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - flow_result_id
-            - result_key
+          arguments:
+            combination_of_columns:
+              - flow_result_id
+              - result_key
     columns:
       - name: flow_result_id
         tests:

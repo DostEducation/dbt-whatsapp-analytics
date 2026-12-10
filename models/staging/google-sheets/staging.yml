@@ -55,9 +55,10 @@ models:
   - name: stg_configured_responses
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - node_label
-            - result_category
+          arguments:
+            combination_of_columns:
+              - node_label
+              - result_category
     columns:
       - name: configured_response_id
         description: >
