@@ -69,7 +69,7 @@ with
     add_row_number as (
         select
             *,
-            row_number() over (partition by contact_phone) as row_count
+            row_number() over (partition by contact_phone order by google_sheet_id nulls last, contact_id desc) as row_count
         from consolidate_contact_fields
     ),
 

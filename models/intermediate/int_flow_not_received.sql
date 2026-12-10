@@ -4,7 +4,7 @@ with
         select
             flow_name,
             message_inserted_at,
-            row_number() over (partition by flow_name order by message_inserted_at desc) as row_number,
+            row_number() over (partition by flow_name order by message_inserted_at desc, message_id desc) as row_number,
         from messages
     ),
     get_latest_flow_uuid as (
