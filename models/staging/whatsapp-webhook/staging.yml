@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: users
+  - name: stg_users
     description: details of the user getting from the glific.
     columns:
       - name: id
@@ -27,7 +27,7 @@ models:
         tests:
           - not_null
 
-  - name: user_attributes
+  - name: stg_user_attributes
     description: custom field details of the user in the glific.
     columns:
       - name: id
@@ -44,11 +44,3 @@ models:
         description: name of the custom fields at the glific.
       - name: field_value
         description: value of the custom fields at the glific.
-      - name: created_on
-        description: timestampz when the new entry created.
-        tests:
-          - not_null
-      - name: updated_on
-        description: last timestampz when the entry details updated.
-        tests:
-          - not_null
