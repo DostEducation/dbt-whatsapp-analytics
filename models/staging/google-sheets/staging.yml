@@ -53,12 +53,21 @@ models:
           - not_null
           - unique
   - name: stg_configured_responses
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - node_label
+            - result_category
     columns:
       - name: configured_response_id
-        description: Primary key of the table
-        tests: 
-          - not_null
-          - unique
+        description: >
+          Row id on the sheet. Most rows have none, and the sheet gives two
+          ids to more than one row. Rows are matched on (node_label,
+          result_category), so a repeated id warns rather than fails.
+        tests:
+          - unique:
+              config:
+                severity: warn
   - name: stg_geographies
     columns:
       - name: sr_no
