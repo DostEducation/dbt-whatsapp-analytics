@@ -61,7 +61,7 @@ models:
             - flow_uuid
             - node_uuid
     columns:
-      - name: nodel_label
+      - name: node_label
         tests:
           - not_null
           - unique
