@@ -45,12 +45,19 @@ models:
           - unique
 
   - name: fct_nodes
+    description: >
+      One row per node (flow_uuid, node_uuid). Message counts are per
+      (flow_uuid, node_label), so where a flow uses one label on several
+      nodes, each of those nodes shows the same counts: do not sum them.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - flow_uuid
+            - node_uuid
     columns:
       - name: node_label
-        description: primary key for this table
         tests:
           - not_null
-          - unique
 
   - name: fct_flows
     columns:

@@ -18,5 +18,8 @@ with
         from source
     )
 
+-- The flow sheet lists some flows twice, under two serial numbers. Keep the
+-- first, so each flow appears once in int_flows and int_nodes.
 select *
 from renamed
+qualify row_number() over (partition by flow_uuid order by flow_sr_no) = 1

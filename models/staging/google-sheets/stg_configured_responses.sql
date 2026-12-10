@@ -25,5 +25,13 @@ with
 
     )
 
+-- Rows are matched to answers on (node_label, result_category), and the sheet
+-- repeats some pairs, which repeated those answers in int_flow_results.
+-- Keep one row per pair: one with an id first, then the lowest id.
 select *
 from renamed
+qualify
+    row_number() over (
+        partition by node_label, result_category
+        order by configured_response_id is null, configured_response_id
+    ) = 1
