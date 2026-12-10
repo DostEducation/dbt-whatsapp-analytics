@@ -4,7 +4,7 @@ with
     add_row_number as (
         select
             *,
-            row_number() over (partition by contact_phone order by message_inserted_at desc) as row_number,
+            row_number() over (partition by contact_phone order by message_inserted_at desc, message_id desc) as row_number,
         from messages
         where message_inserted_at >= current_datetime() - interval 7 day
     ),
