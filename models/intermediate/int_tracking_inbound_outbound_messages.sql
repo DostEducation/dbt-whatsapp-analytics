@@ -7,7 +7,7 @@ messages_sent_by_user as (
         message_body,
         message_type,
         message_inserted_at,
-        row_number() over (partition by contact_phone order by message_inserted_at desc) as row_number
+        row_number() over (partition by contact_phone order by message_inserted_at desc, message_id desc) as row_number
     from messages
     where REGEXP_CONTAINS(message_body, r'^Hello.[A-Za-z]') or REGEXP_CONTAINS(message_body, r'^Hidost') or
         REGEXP_CONTAINS(message_body, r'^Hey.[A-Za-z]') or REGEXP_CONTAINS(message_body, r'^Hi.[A-Za-z]') or REGEXP_CONTAINS(message_body, r'^heydost')
@@ -28,7 +28,7 @@ messages_sent_by_dost as (
         message_body,
         message_type,
         message_inserted_at,
-        row_number() over (partition by contact_phone order by message_inserted_at desc) as row_number
+        row_number() over (partition by contact_phone order by message_inserted_at desc, message_id desc) as row_number
     from messages
     where node_label = 'bf01n01'
 ),

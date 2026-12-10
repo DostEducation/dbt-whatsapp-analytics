@@ -2,28 +2,39 @@ with
     flow_results as (select * from {{ ref("int_flow_results") }}),
     messages as (select * from {{ ref("fct_messages") }}),
 
-    add_row_number_for_flow_results as (
-        select
-            *,
-            row_number() over (
-                partition by contact_phone, flow_uuid order by inserted_at desc
-            ) as row_number
+    -- Each contact's latest flow result per flow. int_flow_results has one
+    -- row per answer, so a flow result spans several rows. Order by the
+    -- result's own time, with its id as tie-breaker. (This used to order by
+    -- inserted_at, the flow's creation time, which is the same on every row
+    -- of a contact and flow, so one answer row was picked at random.)
+    latest_flow_result as (
+        select contact_phone, flow_uuid, flow_result_id
         from flow_results
-        where inserted_at >= '2023-09-01'
+        where flow_result_inserted_at >= '2023-09-01'
+        qualify
+            row_number() over (
+                partition by contact_phone, flow_uuid
+                order by flow_result_inserted_at desc, flow_result_id desc
+            ) = 1
     ),
 
+    -- All answers of that latest result: a flow counts as opted in, completed
+    -- or succeeded if any of its answers is at the start, final or success node.
     select_latest_record_for_flow_result as (
-        select * from add_row_number_for_flow_results where row_number = 1
+        select flow_results.*
+        from flow_results
+        inner join latest_flow_result using (contact_phone, flow_uuid, flow_result_id)
     ),
 
     add_row_number_for_messages as (
         select
             *,
             row_number() over (
-                partition by contact_phone, node_label order by inserted_at desc
+                partition by contact_phone, node_label
+                order by message_inserted_at desc, message_id desc
             ) as row_number
         from messages
-        where inserted_at >= '2023-09-01' and message_direction = 'outbound'
+        where message_inserted_at >= '2023-09-01' and message_direction = 'outbound'
     ),
 
     select_latest_record_for_messages as (

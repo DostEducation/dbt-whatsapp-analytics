@@ -20,7 +20,7 @@ with
             *,
             row_number() over (
                 partition by contact_phone, flow_uuid, node_label
-                order by flow_result_inserted_at desc
+                order by flow_result_inserted_at desc, flow_result_id desc
             ) as row_number
         from inbound_responses
         where flow_result_inserted_at >= '2023-09-01'
