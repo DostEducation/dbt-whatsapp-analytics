@@ -45,3 +45,11 @@ with
 select *
 from select_and_rename_columns
 where contact_inserted_at >= '2023-03-13'
+-- Glific can hold several contact records for one phone (a contact deleted
+-- and created again). Everything downstream is keyed on the phone, so keep
+-- the most recently updated record for each.
+qualify
+    row_number() over (
+        partition by contact_phone
+        order by contact_updated_at desc, contact_id desc
+    ) = 1

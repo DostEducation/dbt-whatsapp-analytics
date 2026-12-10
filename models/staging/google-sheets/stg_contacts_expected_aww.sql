@@ -26,4 +26,6 @@ renamed as (
 
 )
 
+-- The sheet lists some phones more than once; keep the first entry.
 select * from renamed
+qualify row_number() over (partition by contact_phone order by google_sheet_id) = 1
