@@ -19,4 +19,3 @@ with
     )
 select *
 from join_tables
-{# where contact_phone = '910000000000' and message_direction = 'outbound' and start_node_in_flow = 'Yes' #}
